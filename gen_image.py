@@ -111,7 +111,7 @@ def generate_image(output_path):
 
     # --- Region Counters Row ---
     stats = [("ASIA", "8"), ("MIDDLE EAST", "3"), ("EUROPE", "2"), ("AFRICA", "3"), ("AMERICAS", "3"), ("OCEANIA", "1"), ("GLOBAL", "1")]
-    bx, by, box_w = 16, 112, 136
+    bx, by, box_w = 16, 112, 138
     for reg, cnt in stats:
         color = REGION_COLORS.get(reg, (50, 50, 50))
         fill_rect(bx, by, bx + box_w, by + 24, (240, 236, 228))
@@ -130,7 +130,7 @@ def generate_image(output_path):
         ("AMERICAS", "Venezuela Unrest After Convoy Attacked", "Acting president Delcy Rodriguez calls for end to political violence following attack on opposition leader Maria Corina Machado's convoy."),
         ("AFRICA", "Gambia's Barrow Wins Third Term", "Adama Barrow secures third presidential term after official results show him holding off six challengers in national vote.")
     ]
-    cx, cy, cw, ch = 16, 148, 320, 176
+    cx, cy, cw, ch = 16, 148, 320, 200
     for reg, title, desc in big_stories:
         color = REGION_COLORS.get(reg, (50, 50, 50))
         fill_rect(cx, cy, cx + cw, cy + ch, (248, 246, 240))
@@ -142,13 +142,13 @@ def generate_image(output_path):
         draw_text(cx + 8, cy + 5, reg, (255, 255, 255), 2)
         ty = cy + 28
         for l in wrap_text(title, cw - 16, 2):
-            draw_text(cx + 8, ty, l, (26, 26, 26), 2); ty += 14
+            draw_text(cx + 8, ty, l, (26, 26, 26), 2); ty += 18
         ty += 4
-        for l in wrap_text(desc, cw - 16, 2):
-            draw_text(cx + 8, ty, l, (70, 70, 70), 2); ty += 14
+        for l in wrap_text(desc, cw - 16, 1):
+            draw_text(cx + 8, ty, l, (70, 70, 70), 1); ty += 10
         cx += cw + 12
 
-    draw_line(16, 330, 1008, 330, (200, 200, 200), 1)
+    draw_line(16, 354, 1008, 354, (200, 200, 200), 1)
 
     # --- 3x3 Grid ---
     medium_stories = [
@@ -162,7 +162,7 @@ def generate_image(output_path):
         ("EUROPE", "Europe Tonight: NATO & Spain", "NATO security warnings, COP31 fallout, and Spanish political developments."),
         ("AMERICAS", "Trump Demands Giant Fed Rate Cut", "Former president calls on central bank ahead of crucial policy meeting.")
     ]
-    gw, gh, gx_b, gy_b = 320, 96, 16, 338
+    gw, gh, gx_b, gy_b = 320, 110, 16, 362
     for idx, (reg, title, desc) in enumerate(medium_stories):
         gx, gy = gx_b + (idx%3)*(gw+12), gy_b + (idx//3)*(gh+6)
         color = REGION_COLORS.get(reg, (50, 50, 50))
@@ -174,20 +174,22 @@ def generate_image(output_path):
         tw = measure_text(reg, 1) + 8
         fill_rect(gx + 8, gy + 6, gx + 8 + tw, gy + 16, color)
         draw_text(gx + 11, gy + 7, reg, (255, 255, 255), 1)
-        draw_text(gx + 8, gy + 20, title, (26, 26, 26), 2)
-        dy = gy + 36
-        for l in wrap_text(desc, gw - 16, 2):
-            draw_text(gx + 8, dy, l, (80, 80, 80), 2); dy += 14
+        ty = gy + 20
+        for l in wrap_text(title, gw - 16, 2):
+            draw_text(gx + 8, ty, l, (26, 26, 26), 2); ty += 18
+        dy = ty + 2
+        for l in wrap_text(desc, gw - 16, 1):
+            draw_text(gx + 8, dy, l, (80, 80, 80), 1); dy += 10
 
-    draw_line(16, 634, 1008, 634, (200, 200, 200), 1)
+    draw_line(16, 720, 1008, 720, (200, 200, 200), 1)
 
     # --- Map (Left) ---
-    fill_rect(16, 642, 490, 960, (248, 246, 240))
-    draw_line(16, 642, 490, 642, (210, 205, 195), 1); draw_line(16, 960, 490, 960, (210, 205, 195), 1)
-    draw_line(16, 642, 16, 960, (210, 205, 195), 1); draw_line(490, 642, 490, 960, (210, 205, 195), 1)
-    draw_text(28, 652, "WHERE IT HAPPENED", (26, 26, 26), 3)
-    draw_line(28, 672, 478, 672, (180, 180, 180), 1)
-    mx, my, mw, mh = 28, 680, 450, 240
+    fill_rect(16, 728, 490, 960, (248, 246, 240))
+    draw_line(16, 728, 490, 728, (210, 205, 195), 1); draw_line(16, 960, 490, 960, (210, 205, 195), 1)
+    draw_line(16, 728, 16, 960, (210, 205, 195), 1); draw_line(490, 728, 490, 960, (210, 205, 195), 1)
+    draw_text(28, 738, "WHERE IT HAPPENED", (26, 26, 26), 3)
+    draw_line(28, 758, 478, 758, (180, 180, 180), 1)
+    mx, my, mw, mh = 28, 766, 450, 150
     fill_rect(mx, my, mx+mw, my+mh, (235, 230, 220))
     draw_line(mx, my, mx+mw, my, (200, 195, 185), 1); draw_line(mx, my+mh, mx+mw, my+mh, (200, 195, 185), 1)
     draw_line(mx, my, mx, my+mh, (200, 195, 185), 1); draw_line(mx+mw, my, mx+mw, my+mh, (200, 195, 185), 1)
@@ -205,26 +207,32 @@ def generate_image(output_path):
     draw_text(28, 930, "Key datelines spanning 10 global cities on Dec 6-7, 2026.", (90, 90, 90), 2)
 
     # --- Also On Monday ---
-    fill_rect(502, 642, 1008, 960, (248, 246, 240))
-    draw_line(502, 642, 1008, 642, (210, 205, 195), 1); draw_line(502, 960, 1008, 960, (210, 205, 195), 1)
-    draw_line(502, 642, 502, 960, (210, 205, 195), 1); draw_line(1008, 642, 1008, 960, (210, 205, 195), 1)
-    draw_text(518, 652, "ALSO ON MONDAY 7 DECEMBER 2026", (26, 26, 26), 3)
-    draw_line(518, 672, 992, 672, (180, 180, 180), 1)
+    fill_rect(502, 728, 1008, 960, (248, 246, 240))
+    draw_line(502, 728, 1008, 728, (210, 205, 195), 1); draw_line(502, 960, 1008, 960, (210, 205, 195), 1)
+    draw_line(502, 728, 502, 960, (210, 205, 195), 1); draw_line(1008, 728, 1008, 960, (210, 205, 195), 1)
+    draw_text(518, 738, "ALSO ON MONDAY 7 DECEMBER 2026", (26, 26, 26), 2)
+    draw_line(518, 758, 992, 758, (180, 180, 180), 1)
     also_items = [("AFRICA", "Fighting near Uvira as DR Congo urges halt to M23 advance"), ("MIDDLE EAST", "Qatar urges Europe to work together on regional stability"), ("EUROPE", "Jennifer Hudson headlines Vatican Christmas concert before Pope Leo"), ("ASIA", "Prabowo plans to merge Indonesia's three state airlines"), ("ASIA", "Endangered rhino at centre of Indonesian political controversy"), ("OCEANIA", "Bondi terror attack anniversary marked in Australia"), ("AMERICAS", "Venezuela opposition convoy attacked during pilgrimage"), ("GLOBAL", "Fed meets this week amid inflation and home-sales reports"), ("ASIA", "Asean cooperation vital vs human trafficking, Remulla says")]
-    ay = 680
+    ay = 766
     for reg, text in also_items:
         color = REGION_COLORS.get(reg, (50, 50, 50))
         tw = measure_text(reg, 1) + 6
         fill_rect(518, ay, 518 + tw, ay + 12, color)
         draw_text(521, ay + 2, reg, (255, 255, 255), 1)
         ty_a = ay + 2
-        for l in wrap_text(text, 1000 - 584, 2):
-            draw_text(584, ty_a, l, (40, 40, 40), 2); ty_a += 14
-        ay += 31
+        for l in wrap_text(text, 1008 - 584 - 8, 1):
+            draw_text(584, ty_a, l, (40, 40, 40), 1); ty_a += 10
+        ay += 21
 
     draw_line(16, 968, 1008, 968, (44, 44, 44), 1)
     footer = ["DATE CHECK: every story on this page happened or was first reported on Sunday 6 or Monday 7 December 2026", "Sources: Reuters, AP, AFP, BBC, Al Jazeera, The Manila Times, GMA News, ABC, Euronews. Errors are not intentional.", "Stories are attributed, not stated as facts. Numbers are approximate."]
-    for i, f in enumerate(footer): draw_text(16, 976 + i*16, f, (90, 90, 90), 2)
+    fy = 968 + 6
+    for f in footer:
+        lines = wrap_text(f, 1008 - 16 - 8, 1)
+        for l in lines:
+            draw_text(16, fy, l, (90, 90, 90), 1)
+            fy += 10
+        fy += 2
 
     # --- Save PNG ---
     scanlines = bytearray()
